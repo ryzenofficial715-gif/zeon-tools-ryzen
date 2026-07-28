@@ -1,1 +1,822 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Tools Zeon</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --bg: #060011;
+            --panel: #0d0020;
+            --border: #1a0033;
+            --text: #e8ddff;
+            --dim: #7b5ea7;
+            --accent: #a855f7;
+            --accent2: #06b6d4;
+            --glow: rgba(168,85,247,0.5);
+        }
+        
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* ========== SPLASH LOADING ========== */
+        .splash {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: #030008;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+        .splash.hide {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        
+        .splash-bg {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+        }
+        .splash-bg::before {
+            content: '';
+            position: absolute;
+            inset: -50%;
+            background: radial-gradient(circle at center, rgba(168,85,247,0.1) 0%, transparent 60%);
+            animation: splashPulse 2s ease-in-out infinite;
+        }
+        @keyframes splashPulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.5); opacity: 1; }
+        }
+        
+        .splash-grid {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(168,85,247,0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(168,85,247,0.06) 1px, transparent 1px);
+            background-size: 60px 60px;
+            animation: gridMove 20s linear infinite;
+        }
+        @keyframes gridMove {
+            0% { transform: perspective(500px) rotateX(15deg) translateY(0); }
+            100% { transform: perspective(500px) rotateX(15deg) translateY(60px); }
+        }
+        
+        .splash-particles {
+            position: absolute;
+            inset: 0;
+        }
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: float 3s ease-in-out infinite;
+            box-shadow: 0 0 6px var(--glow);
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1); opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 0.5; }
+            100% { transform: translateY(-200px) scale(0); opacity: 0; }
+        }
+        
+        /* Ring animasi */
+        .ring-container {
+            position: relative;
+            z-index: 2;
+        }
+        .ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            border-radius: 50%;
+            border: 1.5px solid rgba(168,85,247,0.4);
+            animation: ringExpand 2s ease-out infinite;
+        }
+        .ring:nth-child(1) { width: 100px; height: 100px; animation-delay: 0s; }
+        .ring:nth-child(2) { width: 200px; height: 200px; animation-delay: 0.3s; }
+        .ring:nth-child(3) { width: 300px; height: 300px; animation-delay: 0.6s; }
+        @keyframes ringExpand {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 0.8; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+        }
+        
+        /* Orb inti */
+        .orb {
+            position: relative;
+            z-index: 3;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #fff 0%, var(--accent) 30%, transparent 70%);
+            box-shadow: 0 0 60px 20px var(--glow);
+            animation: orbPulse 1.5s ease-in-out infinite;
+            margin-bottom: 40px;
+        }
+        @keyframes orbPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 40px 15px var(--glow); }
+            50% { transform: scale(1.3); box-shadow: 0 0 80px 30px rgba(168,85,247,0.8); }
+        }
+        
+        .splash-label {
+            font-family: 'Orbitron', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 8px;
+            color: rgba(168,85,247,0.6);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            z-index: 3;
+            animation: fadeUp 0.6s ease 0.3s both;
+        }
+        
+        .splash-title {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(2rem, 7vw, 4rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, #f0e6ff, #c084fc, #a855f7, #7c3aed);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            z-index: 3;
+            animation: titleIn 0.8s ease 0.8s both;
+            filter: drop-shadow(0 0 30px rgba(168,85,247,0.5));
+            margin-bottom: 5px;
+        }
+        
+        .splash-sub {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 6px;
+            color: rgba(168,85,247,0.45);
+            text-transform: uppercase;
+            z-index: 3;
+            animation: fadeUp 0.6s ease 1.2s both;
+            margin-bottom: 25px;
+        }
+        
+        /* Loading bar */
+        .load-bar-wrap {
+            width: 280px;
+            max-width: 70vw;
+            z-index: 3;
+            animation: fadeUp 0.5s ease 1.5s both;
+        }
+        .load-bar-track {
+            width: 100%;
+            height: 3px;
+            background: rgba(168,85,247,0.12);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .load-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #7c3aed, #c084fc, #06b6d4, #c084fc, #7c3aed);
+            background-size: 200% 100%;
+            border-radius: 10px;
+            animation: barFill 2.5s ease forwards 1.8s, barShimmer 0.8s linear infinite;
+        }
+        @keyframes barFill {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+        @keyframes barShimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        
+        .load-status {
+            font-family: 'Orbitron', monospace;
+            font-size: 0.5rem;
+            letter-spacing: 3px;
+            color: rgba(6,182,212,0.8);
+            text-align: center;
+            margin-top: 10px;
+            z-index: 3;
+            animation: fadeUp 0.4s ease 1.8s both;
+        }
+        
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes titleIn {
+            0% { opacity: 0; transform: scale(0.7) translateY(20px); letter-spacing: -0.5em; }
+            60% { opacity: 1; transform: scale(1.05) translateY(-5px); letter-spacing: normal; }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        
+        /* ========== MAIN CONTENT ========== */
+        .main-content {
+            display: none;
+            animation: contentIn 0.6s ease;
+        }
+        .main-content.show {
+            display: block;
+        }
+        @keyframes contentIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Navbar */
+        .navbar {
+            background: rgba(13,0,32,0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .navbar .logo {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.4rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--accent2), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .navbar .badge {
+            background: rgba(168,85,247,0.15);
+            border: 1px solid rgba(168,85,247,0.3);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--accent);
+            letter-spacing: 1px;
+        }
+        
+        /* Tools Grid */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+        .section-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--text);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-title i {
+            color: var(--accent2);
+        }
+        
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+        .tool-card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 20px 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            color: var(--text);
+        }
+        .tool-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(168,85,247,0.2);
+        }
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), var(--accent2), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .tool-card:hover::before { opacity: 1; }
+        
+        .tool-card .icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+        .tool-card .name {
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 4px;
+        }
+        .tool-card .desc {
+            font-size: 0.7rem;
+            color: var(--dim);
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(8px);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .modal.open { display: flex; }
+        .modal-box {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 30px;
+            width: 100%;
+            max-width: 600px;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+            animation: modalIn 0.3s ease;
+        }
+        @keyframes modalIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: var(--dim);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .modal-close:hover { color: #ff6b6b; }
+        .modal-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+        .modal input, .modal textarea, .modal select {
+            width: 100%;
+            background: rgba(0,0,0,0.4);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+            outline: none;
+            transition: border 0.3s;
+        }
+        .modal input:focus, .modal textarea:focus { border-color: var(--accent); }
+        .modal .btn {
+            background: linear-gradient(135deg, var(--accent), #7c3aed);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        .modal .btn:hover {
+            filter: brightness(1.2);
+            box-shadow: 0 5px 25px rgba(168,85,247,0.4);
+        }
+        .modal .result {
+            margin-top: 15px;
+            padding: 15px;
+            background: rgba(0,0,0,0.4);
+            border-radius: 12px;
+            text-align: center;
+        }
+        .modal .result img {
+            max-width: 100%;
+            border-radius: 12px;
+            margin-top: 10px;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--dim);
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+        }
+        .footer span {
+            color: var(--accent);
+            font-weight: 600;
+        }
+        
+        @media (max-width: 600px) {
+            .tools-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+            .tool-card { padding: 14px 10px; }
+            .tool-card .icon { font-size: 1.5rem; }
+            .tool-card .name { font-size: 0.7rem; }
+        }
+    </style>
+</head>
+<body>
 
+<!-- ========== SPLASH LOADING ========== -->
+<div class="splash" id="splash">
+    <div class="splash-bg">
+        <div class="splash-grid"></div>
+        <div class="splash-particles" id="particles"></div>
+    </div>
+    
+    <div class="ring-container">
+        <div class="ring"></div>
+        <div class="ring"></div>
+        <div class="ring"></div>
+        <div class="orb"></div>
+    </div>
+    
+    <div class="splash-label">Welcome to</div>
+    <div class="splash-title">ZEON</div>
+    <div class="splash-sub">All Tools Nexus</div>
+    
+    <div class="load-bar-wrap">
+        <div class="load-bar-track">
+            <div class="load-bar-fill"></div>
+        </div>
+        <div class="load-status" id="loadStatus">INITIALIZING...</div>
+    </div>
+</div>
+
+<!-- ========== MAIN CONTENT ========== -->
+<div class="main-content" id="mainContent">
+    <nav class="navbar">
+        <div class="logo">⚡ ZEON</div>
+        <div class="badge">v2.0 NEXUS</div>
+    </nav>
+    
+    <div class="container">
+        <!-- Category: Generator -->
+        <div class="section-title"><i class="fas fa-magic"></i> Generator</div>
+        <div class="tools-grid" id="toolsGrid"></div>
+        
+        <div class="footer">
+            Powered by <span>ZEON NEXUS</span> © 2026
+        </div>
+    </div>
+</div>
+
+<!-- ========== MODAL ========== -->
+<div class="modal" id="modal">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+        <div class="modal-title" id="modalTitle"></div>
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+<script>
+    // ========== PARTICLES ==========
+    (function(){
+        const container = document.getElementById('particles');
+        for(let i = 0; i < 50; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.top = (60 + Math.random() * 40) + '%';
+            p.style.animationDelay = Math.random() * 3 + 's';
+            p.style.animationDuration = (2 + Math.random() * 3) + 's';
+            container.appendChild(p);
+        }
+    })();
+    
+    // ========== LOADING STATUS ==========
+    const statusTexts = ['INITIALIZING...', 'LOADING MODULES...', 'CONNECTING...', 'READY.'];
+    const statusEl = document.getElementById('loadStatus');
+    let si = 0;
+    const statusInterval = setInterval(() => {
+        si++;
+        if(si < statusTexts.length) {
+            statusEl.textContent = statusTexts[si];
+        }
+    }, 700);
+    
+    // ========== SPLASH TIMER ==========
+    setTimeout(() => {
+        clearInterval(statusInterval);
+        statusEl.textContent = 'READY.';
+        
+        setTimeout(() => {
+            document.getElementById('splash').classList.add('hide');
+            document.getElementById('mainContent').classList.add('show');
+        }, 400);
+    }, 4200);
+    
+    // ========== TOOLS ==========
+    const tools = [
+        { cat: 'generator', icon: '🎨', name: 'BRAT Generator', desc: 'Buat gambar BRAT', type: 'brat' },
+        { cat: 'generator', icon: '💬', name: 'IQC Generator', desc: 'Quote TikTok', type: 'iqc' },
+        { cat: 'generator', icon: '🏦', name: 'Fake Bank Jago', desc: 'Simulasi Bank Jago', type: 'bankjago' },
+        { cat: 'generator', icon: '💰', name: 'Fake Dana', desc: 'Simulasi Dana', type: 'dana' },
+        { cat: 'generator', icon: '🎮', name: 'Fake Lobby FF', desc: 'Lobby Free Fire', type: 'lobbyff' },
+        { cat: 'generator', icon: '👑', name: 'Fake Lobby ML', desc: 'Lobby Mobile Legends', type: 'lobbyml' },
+        { cat: 'generator', icon: '📜', name: 'Sertifikat Tolol', desc: 'Sertifikat lucu', type: 'sertifikat' },
+        { cat: 'generator', icon: '👨‍💻', name: 'FakeDev Card', desc: 'Kartu developer', type: 'fakedev' },
+        { cat: 'downloader', icon: '🎵', name: 'Spotify DL', desc: 'Download Spotify', type: 'spotify' },
+        { cat: 'downloader', icon: '📸', name: 'Instagram DL', desc: 'Download IG', type: 'instagram' },
+        { cat: 'downloader', icon: '🎬', name: 'TikTok DL', desc: 'Download TikTok', type: 'tiktok' },
+        { cat: 'downloader', icon: '▶️', name: 'YT MP3', desc: 'YouTube ke MP3', type: 'ytmp3' },
+        { cat: 'downloader', icon: '🎥', name: 'YT MP4', desc: 'YouTube ke MP4', type: 'ytmp4' },
+        { cat: 'other', icon: '📱', name: 'QR Code', desc: 'Buat QR Code', type: 'qr' },
+        { cat: 'other', icon: '🖼️', name: 'Remove BG', desc: 'Hapus background', type: 'removebg' },
+    ];
+    
+    // Render tools
+    const grid = document.getElementById('toolsGrid');
+    tools.forEach(tool => {
+        const card = document.createElement('div');
+        card.className = 'tool-card';
+        card.innerHTML = `
+            <span class="icon">${tool.icon}</span>
+            <div class="name">${tool.name}</div>
+            <div class="desc">${tool.desc}</div>
+        `;
+        card.onclick = () => openTool(tool);
+        grid.appendChild(card);
+    });
+    
+    // ========== OPEN TOOL ==========
+    function openTool(tool) {
+        const modal = document.getElementById('modal');
+        const title = document.getElementById('modalTitle');
+        const body = document.getElementById('modalBody');
+        
+        title.textContent = tool.icon + ' ' + tool.name;
+        
+        switch(tool.type) {
+            case 'brat':
+                body.innerHTML = `
+                    <input type="text" id="inputText" placeholder="Masukkan teks...">
+                    <button class="btn" onclick="generateBrat()">Generate</button>
+                    <div class="result" id="result"></div>
+                `;
+                break;
+            case 'iqc':
+                body.innerHTML = `
+                    <input type="text" id="inputText" placeholder="Teks quote...">
+                    <input type="text" id="inputJam" placeholder="Jam (contoh: 14:30)">
+                    <input type="text" id="inputBat" placeholder="Baterai (contoh: 85%)">
+                    <select id="inputProvider">
+                        <option value="telkomsel">Telkomsel</option>
+                        <option value="xl">XL</option>
+                        <option value="indosat">Indosat</option>
+                        <option value="tri">Tri</option>
+                    </select>
+                    <button class="btn" onclick="generateIQC()">Generate</button>
+                    <div class="result" id="result"></div>
+                `;
+                break;
+            case 'bankjago':
+                body.innerHTML = `
+                    <button class="btn" onclick="generateBankJago()">Generate</button>
+                    <div class="result" id="result"></div>
+                `;
+                break;
+            case 'dana':
+                body.innerHTML = `
+                    <input type="text" id="inputNominal" placeholder="Nominal (contoh: 500000)">
+                    <button class="btn" onclick="generateDana()">Generate</button>
+                    <div class="result" id="result"></div>
+                `;
+                break;
+            case 'lobbyff':
+                body.innerHTML = `
+                    <input type="text" id="inputNick" placeholder="Nickname">
+                    <button class="btn" onclick="generateLobbyFF()">Generate</button>
+                    <div class="result" id="result"></div>
+                `;
+                break;
+            case 'lobbyml':
+                body.innerHTML = `
+                    <input type="text" id="inputNick" placeholder="Nickname">
+                    <button class="btn" onclick="generateLobbyML()">Generate</button>
+                    <div class="result" id="result"></div>
+                `;
+                break;
+            case 'sertifikat':
+                body.innerHTML = `
+                    <input type="text" id="inputText" placeholder="Nama...">
+                    <button class="btn" onclick="generateSertifikat()">Generate</button>
+                    <div class="result" id="result"></div>
+                `;
+                break;
+            case 'fakedev':
+                body.innerHTML = `
+                    <input type="text" id="inputNama" placeholder="Nama">
+                    <input type="text" id="inputBio" placeholder="Bio">
+                    <button class="btn" onclick="generateFakeDev()">Generate</button>
+                    <div class="result" id="result"></div>
+                `;
+                break;
+            case 'spotify':
+                body.innerHTML = `
+                    <input type="text" id="inputUrl" placeholder="URL Spotify...">
+                    <button class="btn" onclick="downloadSpotify()">Download</button>
+                    <div class="result" id="result"></div>
+                `;
+                break;
+            case 'instagram':
+                body.innerHTML = `
+                    <input type="text" id="inputUrl" placeholder="URL Instagram...">
+                    <button class="btn" onclick="downloadIG()">Download</button>
+                    <div class="result" id="result"></div>
+                `;
+                break;
+            case 'tiktok':
+                body.innerHTML = `
+                    <input type="text" id="inputUrl" placeholder="URL TikTok...">
+                    <button class="btn" onclick="downloadTikTok()">Download</button>
+                    <div class="result" id="result"></div>
+                `;
+                break;
+            case 'ytmp3':
+                body.innerHTML = `
+                    <input type="text" id="inputUrl" placeholder="URL YouTube...">
+                    <button class="btn" onclick="downloadYTMP3()">Download MP3</button>
+                    <div class="result" id="result"></div>
+                `;
+                break;
+            case 'ytmp4':
+                body.innerHTML = `
+                    <input type="text" id="inputUrl" placeholder="URL YouTube...">
+                    <button class="btn" onclick="downloadYTMP4()">Download MP4</button>
+                    <div class="result" id="result"></div>
+                `;
+                break;
+            case 'qr':
+                body.innerHTML = `
+                    <input type="text" id="inputText" placeholder="Teks/URL...">
+                    <input type="color" id="inputColor" value="#a855f7">
+                    <button class="btn" onclick="generateQR()">Generate QR</button>
+                    <div class="result" id="result"></div>
+                `;
+                break;
+            case 'removebg':
+                body.innerHTML = `
+                    <input type="text" id="inputUrl" placeholder="URL gambar...">
+                    <button class="btn" onclick="removeBG()">Remove Background</button>
+                    <div class="result" id="result"></div>
+                `;
+                break;
+        }
+        
+        modal.classList.add('open');
+    }
+    
+    function closeModal() {
+        document.getElementById('modal').classList.remove('open');
+    }
+    
+    function setResult(html) {
+        document.getElementById('result').innerHTML = html;
+    }
+    
+    // ========== API FUNCTIONS ==========
+    function generateBrat() {
+        const text = document.getElementById('inputText').value || 'ZEON';
+        const url = `https://api.siputzx.my.id/api/m/brat?text=${encodeURIComponent(text)}`;
+        setResult(`<img src="/api/proxy?url=${encodeURIComponent(url)}" alt="BRAT" style="max-width:100%;border-radius:12px">`);
+    }
+    
+    function generateIQC() {
+        const text = document.getElementById('inputText').value || 'Halo';
+        const jam = document.getElementById('inputJam').value || '14:30';
+        const bat = document.getElementById('inputBat').value || '85%';
+        const provider = document.getElementById('inputProvider').value;
+        const url = `https://api.nexray.eu.cc/maker/v1/iqc?text=${encodeURIComponent(text)}&provider=${provider}&jam=${encodeURIComponent(jam)}&baterai=${encodeURIComponent(bat)}`;
+        setResult(`<img src="/api/proxy?url=${encodeURIComponent(url)}" alt="IQC" style="max-width:100%;border-radius:12px">`);
+    }
+    
+    function generateBankJago() {
+        const url = `https://api.nexray.eu.cc/maker/fakebank-jago?`;
+        setResult(`<img src="/api/proxy?url=${encodeURIComponent(url)}" alt="Bank Jago" style="max-width:100%;border-radius:12px">`);
+    }
+    
+    function generateDana() {
+        const nominal = document.getElementById('inputNominal').value || '500000';
+        const url = `https://api.nexray.eu.cc/maker/fakedana?nominal=${encodeURIComponent(nominal)}`;
+        setResult(`<img src="/api/proxy?url=${encodeURIComponent(url)}" alt="Fake Dana" style="max-width:100%;border-radius:12px">`);
+    }
+    
+    function generateLobbyFF() {
+        const nick = document.getElementById('inputNick').value || 'Zeon';
+        const url = `https://api.nexray.eu.cc/maker/fakelobyff?nickname=${encodeURIComponent(nick)}`;
+        setResult(`<img src="/api/proxy?url=${encodeURIComponent(url)}" alt="Lobby FF" style="max-width:100%;border-radius:12px">`);
+    }
+    
+    function generateLobbyML() {
+        const nick = document.getElementById('inputNick').value || 'Zeon';
+        const url = `https://api.nexray.eu.cc/maker/fakelobyml?nickname=${encodeURIComponent(nick)}`;
+        setResult(`<img src="/api/proxy?url=${encodeURIComponent(url)}" alt="Lobby ML" style="max-width:100%;border-radius:12px">`);
+    }
+    
+    function generateSertifikat() {
+        const text = document.getElementById('inputText').value || 'Zeon';
+        const url = `https://api.siputzx.my.id/api/canvas/sertifikat-tolol?text=${encodeURIComponent(text)}`;
+        setResult(`<img src="/api/proxy?url=${encodeURIComponent(url)}" alt="Sertifikat" style="max-width:100%;border-radius:12px">`);
+    }
+    
+    function generateFakeDev() {
+        const nama = document.getElementById('inputNama').value || 'Zeon';
+        const bio = document.getElementById('inputBio').value || 'Developer';
+        const url = `https://api.ikyyxd.my.id/canvas/fakedev?nama=${encodeURIComponent(nama)}&bio=${encodeURIComponent(bio)}`;
+        setResult(`<img src="/api/proxy?url=${encodeURIComponent(url)}" alt="FakeDev" style="max-width:100%;border-radius:12px">`);
+    }
+    
+    function downloadSpotify() {
+        const url = document.getElementById('inputUrl').value;
+        if(!url) return setResult('<p style="color:#ff6b6b">Masukkan URL!</p>');
+        setResult(`<p>🔗 <a href="https://api.ikyyxd.my.id/download/spotifydl?url=${encodeURIComponent(url)}" target="_blank" style="color:#06b6d4">Download Spotify</a></p>`);
+    }
+    
+    function downloadIG() {
+        const url = document.getElementById('inputUrl').value;
+        if(!url) return setResult('<p style="color:#ff6b6b">Masukkan URL!</p>');
+        setResult(`<p>🔗 <a href="https://api.nexray.eu.cc/downloader/instagram?url=${encodeURIComponent(url)}" target="_blank" style="color:#06b6d4">Download Instagram</a></p>`);
+    }
+    
+    function downloadTikTok() {
+        const url = document.getElementById('inputUrl').value;
+        if(!url) return setResult('<p style="color:#ff6b6b">Masukkan URL!</p>');
+        setResult(`<p>🔗 <a href="https://tikwm.com/api/?url=${encodeURIComponent(url)}" target="_blank" style="color:#06b6d4">Download TikTok</a></p>`);
+    }
+    
+    function downloadYTMP3() {
+        const url = document.getElementById('inputUrl').value;
+        if(!url) return setResult('<p style="color:#ff6b6b">Masukkan URL!</p>');
+        setResult(`<p>🔗 <a href="https://api.nexray.eu.cc/downloader/v1/ytmp3?url=${encodeURIComponent(url)}" target="_blank" style="color:#06b6d4">Download MP3</a></p>`);
+    }
+    
+    function downloadYTMP4() {
+        const url = document.getElementById('inputUrl').value;
+        if(!url) return setResult('<p style="color:#ff6b6b">Masukkan URL!</p>');
+        setResult(`<p>🔗 <a href="https://api.nexray.eu.cc/downloader/ytmp4?url=${encodeURIComponent(url)}" target="_blank" style="color:#06b6d4">Download MP4</a></p>`);
+    }
+    
+    function generateQR() {
+        const text = document.getElementById('inputText').value || 'https://zeon.vercel.app';
+        const color = (document.getElementById('inputColor')?.value || 'a855f7').replace('#', '');
+        const url = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=20&color=${color}`;
+        setResult(`<img src="${url}&data=${encodeURIComponent(text)}" alt="QR" style="max-width:100%;border-radius:12px">`);
+    }
+    
+    function removeBG() {
+        const url = document.getElementById('inputUrl').value;
+        if(!url) return setResult('<p style="color:#ff6b6b">Masukkan URL gambar!</p>');
+        setResult(`<p>🖼️ <a href="https://images.weserv.nl/?url=${encodeURIComponent(url)}&output=png" target="_blank" style="color:#06b6d4">Buka Gambar</a></p>
+                  <p style="font-size:0.7rem;color:var(--dim);margin-top:8px">Remove BG full pakai API external. Fitur coming soon.</p>`);
+    }
+    
+    // Close modal on escape
+    document.addEventListener('keydown', (e) => {
+        if(e.key === 'Escape') closeModal();
+    });
+</script>
+
+</body>
+</html>
