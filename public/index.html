@@ -248,10 +248,8 @@
             case 'ytmp3': bo.innerHTML=`<input id="t1" placeholder="URL YouTube..."><button class="btn" onclick="link('https://api.nexray.eu.cc/downloader/v1/ytmp3?url='+e('t1'),'Download MP3')">Download MP3</button><div class="result" id="r"></div>`;break;
             case 'ytmp4': bo.innerHTML=`<input id="t1" placeholder="URL YouTube..."><button class="btn" onclick="link('https://api.nexray.eu.cc/downloader/ytmp4?url='+e('t1'),'Download MP4')">Download MP4</button><div class="result" id="r"></div>`;break;
             case 'anime':
-                bx.classList.add('wide');
-                bo.innerHTML=`<p style="text-align:center;color:var(--dim);margin-bottom:8px">🍿 Nonton Anime Gratis No Iklan</p>
-                <p style="text-align:center;font-size:.7rem;color:var(--dim);margin-bottom:12px"><a href="https://zoronime.live/" target="_blank" style="color:var(--accent2)">Buka di tab baru</a></p>
-                <iframe src="https://zoronime.live/" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-presentation" style="width:100%;height:70vh;border:none;border-radius:12px;background:#000" allowfullscreen loading="lazy"></iframe>`;break;
+    window.location.href = '/anime.html';
+    break;
             case 'sourceview':
                 bo.innerHTML=`<input id="t1" placeholder="URL target..."><button class="btn" onclick="viewSource()">View Source</button>
                 <div class="result" id="r" style="text-align:left;max-height:400px;overflow:auto;font-family:monospace;font-size:.7rem;white-space:pre-wrap;word-break:break-all"></div>`;break;
