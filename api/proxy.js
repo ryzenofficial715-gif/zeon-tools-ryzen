@@ -42,7 +42,7 @@ app.post('/api/ai-chat', async (req, res) => {
             temperature: 0.7
         }, {
             headers: {
-                'Authorization': 'Bearer ' + (process.env.GROQ_API_KEY || 'gsk_GANTI_API_KEY_LO'),
+                'Authorization': 'Bearer ' + (process.env.GROQ_API_KEY || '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'),
                 'Content-Type': 'application/json'
             },
             timeout: 20000
