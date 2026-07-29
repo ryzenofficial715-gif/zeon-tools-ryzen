@@ -62,7 +62,7 @@
         .section-title { font-family: 'Orbitron', monospace; font-size: 1.2rem; font-weight: 700; letter-spacing: 2px; color: var(--accent2); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
         .section-title i { color: var(--accent2); }
         
-        /* ========== TOOLS GRID KEREN ========== */
+        /* ========== TOOLS GRID ========== */
         .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 18px; margin-bottom: 40px; }
         .tool-card {
             background: linear-gradient(145deg, #001a40, #000d20);
@@ -116,7 +116,6 @@
         .modal { display: none; position: fixed; inset: 0; z-index: 200; background: rgba(0,0,15,0.88); backdrop-filter: blur(10px); justify-content: center; align-items: center; padding: 20px; }
         .modal.open { display: flex; }
         .modal-box { background: var(--panel); border: 1px solid var(--border); border-radius: 24px; padding: 30px; width: 100%; max-width: 650px; max-height: 85vh; overflow-y: auto; position: relative; animation: modalIn 0.3s ease; box-shadow: 0 20px 50px rgba(0,0,0,0.6); }
-        .modal-box.wide { max-width: 100vw; max-height: 100vh; border-radius: 0; }
         @keyframes modalIn { from{transform:scale(.9);opacity:0} to{transform:scale(1);opacity:1} }
         .modal-close { position: absolute; top: 15px; right: 20px; background: none; border: none; color: var(--dim); font-size: 1.5rem; cursor: pointer; transition: color 0.2s; z-index: 10; }
         .modal-close:hover { color: #ff5555; }
@@ -134,7 +133,6 @@
 </head>
 <body>
 
-<!-- SPLASH -->
 <div class="splash" id="splash">
     <div class="splash-bg">
         <div class="splash-grid"></div>
@@ -152,7 +150,6 @@
     </div>
 </div>
 
-<!-- MAIN -->
 <div class="main-content" id="mainContent">
     <nav class="navbar">
         <div class="logo">⚡ ZEON</div>
@@ -165,7 +162,6 @@
     </div>
 </div>
 
-<!-- MODAL -->
 <div class="modal" id="modal">
     <div class="modal-box" id="modalBox">
         <button class="modal-close" onclick="closeModal()">&times;</button>
@@ -248,8 +244,8 @@
             case 'ytmp3': bo.innerHTML=`<input id="t1" placeholder="URL YouTube..."><button class="btn" onclick="link('https://api.nexray.eu.cc/downloader/v1/ytmp3?url='+e('t1'),'Download MP3')">Download MP3</button><div class="result" id="r"></div>`;break;
             case 'ytmp4': bo.innerHTML=`<input id="t1" placeholder="URL YouTube..."><button class="btn" onclick="link('https://api.nexray.eu.cc/downloader/ytmp4?url='+e('t1'),'Download MP4')">Download MP4</button><div class="result" id="r"></div>`;break;
             case 'anime':
-    window.location.href = '/anime.html';
-    break;
+                window.location.href = '/anime';
+                break;
             case 'sourceview':
                 bo.innerHTML=`<input id="t1" placeholder="URL target..."><button class="btn" onclick="viewSource()">View Source</button>
                 <div class="result" id="r" style="text-align:left;max-height:400px;overflow:auto;font-family:monospace;font-size:.7rem;white-space:pre-wrap;word-break:break-all"></div>`;break;
