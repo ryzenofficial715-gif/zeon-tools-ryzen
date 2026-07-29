@@ -9,18 +9,12 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         :root {
-            --bg: #000a1a;
-            --panel: #001030;
-            --border: #002255;
-            --text: #ddeeff;
-            --dim: #4a80b8;
-            --accent: #1e90ff;
-            --accent2: #00bfff;
-            --glow: rgba(30,144,255,0.6);
+            --bg: #000a1a; --panel: #001030; --border: #002255;
+            --text: #ddeeff; --dim: #4a80b8; --accent: #1e90ff;
+            --accent2: #00bfff; --glow: rgba(30,144,255,0.6);
         }
         body { background: var(--bg); color: var(--text); font-family: 'Poppins', sans-serif; min-height: 100vh; overflow-x: hidden; }
         
-        /* ========== SPLASH ========== */
         .splash { position: fixed; inset: 0; z-index: 9999; background: #000510; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.8s ease, visibility 0.8s ease; }
         .splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
         .splash-bg { position: absolute; inset: 0; overflow: hidden; }
@@ -51,7 +45,6 @@
         @keyframes fadeUp { from{opacity:0;transform:translateY(15px)} to{opacity:1;transform:translateY(0)} }
         @keyframes titleIn { 0%{opacity:0;transform:scale(.7) translateY(20px);letter-spacing:-.5em} 60%{opacity:1;transform:scale(1.05) translateY(-5px);letter-spacing:normal} 100%{opacity:1;transform:scale(1) translateY(0)} }
         
-        /* ========== MAIN ========== */
         .main-content { display: none; animation: contentIn 0.6s ease; }
         .main-content.show { display: block; }
         @keyframes contentIn { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
@@ -62,7 +55,6 @@
         .section-title { font-family: 'Orbitron', monospace; font-size: 1.2rem; font-weight: 700; letter-spacing: 2px; color: var(--accent2); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
         .section-title i { color: var(--accent2); }
         
-        /* ========== TOOLS GRID ========== */
         .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 18px; margin-bottom: 40px; }
         .tool-card {
             background: linear-gradient(145deg, #001a40, #000d20);
@@ -112,7 +104,6 @@
         .tool-card .name { font-weight: 700; font-size: 0.9rem; margin-bottom: 4px; color: #d0e8ff; letter-spacing: 0.5px; }
         .tool-card .desc { font-size: 0.7rem; color: var(--dim); }
         
-        /* ========== MODAL ========== */
         .modal { display: none; position: fixed; inset: 0; z-index: 200; background: rgba(0,0,15,0.88); backdrop-filter: blur(10px); justify-content: center; align-items: center; padding: 20px; }
         .modal.open { display: flex; }
         .modal-box { background: var(--panel); border: 1px solid var(--border); border-radius: 24px; padding: 30px; width: 100%; max-width: 650px; max-height: 85vh; overflow-y: auto; position: relative; animation: modalIn 0.3s ease; box-shadow: 0 20px 50px rgba(0,0,0,0.6); }
@@ -126,6 +117,14 @@
         .modal .btn:hover { filter: brightness(1.2); box-shadow: 0 6px 25px rgba(0,150,255,0.5); transform: translateY(-1px); }
         .modal .result { margin-top: 15px; padding: 15px; background: rgba(0,0,0,0.5); border-radius: 12px; text-align: center; border: 1px solid var(--border); }
         .modal .result img { max-width: 100%; border-radius: 12px; margin-top: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.5); }
+        
+        /* Chat */
+        #chatBox { max-height: 350px; overflow-y: auto; margin-bottom: 12px; display: flex; flex-direction: column; gap: 8px; padding: 4px; }
+        #chatBox .bubble { padding: 10px 14px; border-radius: 16px; font-size: 0.85rem; max-width: 88%; word-wrap: break-word; line-height: 1.4; }
+        #chatBox .user { background: rgba(0,180,255,0.25); align-self: flex-end; text-align: right; border-bottom-right-radius: 4px; }
+        #chatBox .ai { background: rgba(255,255,255,0.06); align-self: flex-start; border-bottom-left-radius: 4px; }
+        #chatBox .typing { color: var(--dim); font-size: 0.75rem; padding: 8px 14px; font-style: italic; }
+        
         .footer { text-align: center; padding: 30px; color: var(--dim); font-size: 0.75rem; letter-spacing: 1px; }
         .footer span { color: var(--accent2); font-weight: 600; }
         @media (max-width: 600px) { .tools-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; } .tool-card { padding: 16px 10px; border-radius: 18px; } .tool-card .icon { font-size: 1.6rem; } .tool-card .name { font-size: 0.75rem; } }
@@ -194,6 +193,7 @@
     
     // Tools
     const tools=[
+        {icon:'🤖',name:'AI Chat',desc:'Tanya AI Zeon',type:'aichat'},
         {icon:'🎨',name:'BRAT',desc:'Brat Generator',type:'brat'},
         {icon:'💬',name:'IQC',desc:'Quote TikTok',type:'iqc'},
         {icon:'🏦',name:'Bank Jago',desc:'Fake Bank Jago',type:'bankjago'},
@@ -230,6 +230,16 @@
         bx.classList.remove('wide');
         ti.textContent=t.icon+' '+t.name;
         switch(t.type){
+            case 'aichat':
+                bo.innerHTML=`
+                    <div id="chatBox">
+                        <div class="bubble ai">👋 Halo! Gue Zeon AI. Tanya aja apa aja bro!</div>
+                    </div>
+                    <div style="display:flex;gap:8px">
+                        <input id="chatInput" placeholder="Ketik pesan..." style="flex:1" onkeydown="if(event.key==='Enter')sendChat()">
+                        <button class="btn" style="width:auto;padding:12px 18px" onclick="sendChat()">➤</button>
+                    </div>`;
+                break;
             case 'brat': bo.innerHTML=`<input id="t1" placeholder="Teks..."><button class="btn" onclick="img('https://api.siputzx.my.id/api/m/brat?text='+e('t1'))">Generate</button><div class="result" id="r"></div>`;break;
             case 'iqc': bo.innerHTML=`<input id="t1" placeholder="Teks"><input id="t2" placeholder="Jam (14:30)"><input id="t3" placeholder="Baterai (85%)"><select id="t4"><option value="telkomsel">Telkomsel</option><option value="xl">XL</option><option value="indosat">Indosat</option><option value="tri">Tri</option></select><button class="btn" onclick="img('https://api.nexray.eu.cc/maker/v1/iqc?text='+e('t1')+'&provider='+e('t4')+'&jam='+e('t2')+'&baterai='+e('t3'))">Generate</button><div class="result" id="r"></div>`;break;
             case 'bankjago': bo.innerHTML=`<button class="btn" onclick="img('https://api.nexray.eu.cc/maker/fakebank-jago?')">Generate</button><div class="result" id="r"></div>`;break;
@@ -243,9 +253,7 @@
             case 'tiktok': bo.innerHTML=`<input id="t1" placeholder="URL TikTok..."><button class="btn" onclick="link('https://tikwm.com/api/?url='+e('t1'),'Download')">Download</button><div class="result" id="r"></div>`;break;
             case 'ytmp3': bo.innerHTML=`<input id="t1" placeholder="URL YouTube..."><button class="btn" onclick="link('https://api.nexray.eu.cc/downloader/v1/ytmp3?url='+e('t1'),'Download MP3')">Download MP3</button><div class="result" id="r"></div>`;break;
             case 'ytmp4': bo.innerHTML=`<input id="t1" placeholder="URL YouTube..."><button class="btn" onclick="link('https://api.nexray.eu.cc/downloader/ytmp4?url='+e('t1'),'Download MP4')">Download MP4</button><div class="result" id="r"></div>`;break;
-            case 'anime':
-                window.location.href = '/anime';
-                break;
+            case 'anime': window.location.href = '/anime'; break;
             case 'sourceview':
                 bo.innerHTML=`<input id="t1" placeholder="URL target..."><button class="btn" onclick="viewSource()">View Source</button>
                 <div class="result" id="r" style="text-align:left;max-height:400px;overflow:auto;font-family:monospace;font-size:.7rem;white-space:pre-wrap;word-break:break-all"></div>`;break;
@@ -258,12 +266,35 @@
     }
     
     function e(id,d){const el=document.getElementById(id);return el?encodeURIComponent(el.value||d||''):d||'';}
-    function img(url){document.getElementById('r').innerHTML=`<img src="/api/proxy?url=${encodeURIComponent(url)}" style="max-width:100%;border-radius:12px" onerror="this.parentElement.innerHTML='<p style=color:#ff6b6b>Gagal memuat gambar. Coba lagi.</p>'">`;}
+    function img(url){document.getElementById('r').innerHTML=`<img src="/api/proxy?url=${encodeURIComponent(url)}" style="max-width:100%;border-radius:12px" onerror="this.parentElement.innerHTML='<p style=color:#ff6b6b>Gagal memuat gambar.</p>'">`;}
     function link(url,text){const v=document.getElementById('t1')?.value;if(!v)return setR('<p style="color:#ff6b6b">Masukkan URL!</p>');document.getElementById('r').innerHTML=`<p>🔗 <a href="${url}" target="_blank" style="color:#06b6d4">${text}</a></p>`;}
     function setR(h){document.getElementById('r').innerHTML=h;}
     function viewSource(){const url=document.getElementById('t1')?.value;if(!url)return setR('<p style="color:#ff6b6b">Masukkan URL!</p>');setR('<p>Loading...</p>');fetch(`https://corsproxy.io/?url=${encodeURIComponent(url)}`).then(r=>r.text()).then(h=>setR(h.replace(/</g,'&lt;').replace(/>/g,'&gt;'))).catch(e=>setR('<p style="color:#ff6b6b">Error: '+e.message+'</p>'));}
     function generateQR(){const text=document.getElementById('t1')?.value||'https://zeon.vercel.app';const color=(document.getElementById('t2')?.value||'1e90ff').replace('#','');document.getElementById('r').innerHTML=`<img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=20&color=${color}&data=${encodeURIComponent(text)}" style="max-width:100%;border-radius:12px" onerror="this.parentElement.innerHTML='<p style=color:#ff6b6b>Gagal buat QR.</p>'">`;}
     function removeBG(){const url=document.getElementById('t1')?.value;if(!url)return setR('<p style="color:#ff6b6b">Masukkan URL!</p>');setR(`<p>🖼️ <a href="https://images.weserv.nl/?url=${encodeURIComponent(url)}&output=png" target="_blank" style="color:#06b6d4">Buka Gambar</a></p><p style="font-size:.7rem;color:var(--dim);margin-top:8px">Full remove BG coming soon.</p>`);}
+    
+    // AI Chat
+    async function sendChat(){
+        const input=document.getElementById('chatInput');
+        const msg=input.value.trim();
+        if(!msg)return;
+        const box=document.getElementById('chatBox');
+        box.innerHTML+=`<div class="bubble user">${msg}</div>`;
+        input.value='';
+        box.innerHTML+=`<div class="typing" id="typing">Zeon AI mengetik...</div>`;
+        box.scrollTop=box.scrollHeight;
+        try{
+            const r=await fetch('/api/ai-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:msg})});
+            const d=await r.json();
+            document.getElementById('typing')?.remove();
+            box.innerHTML+=`<div class="bubble ai">${d.reply}</div>`;
+        }catch(e){
+            document.getElementById('typing')?.remove();
+            box.innerHTML+=`<div class="bubble ai" style="color:#ff6b6b">Gagal menghubungi AI. Coba lagi bro.</div>`;
+        }
+        box.scrollTop=box.scrollHeight;
+    }
+    
     function closeModal(){document.getElementById('modal').classList.remove('open');}
     document.addEventListener('keydown',(e)=>{if(e.key==='Escape')closeModal();});
 </script>
