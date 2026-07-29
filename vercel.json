@@ -6,6 +6,7 @@
   ],
   "routes": [
     { "src": "/api/(.*)", "dest": "api/proxy.js" },
+    { "src": "/anime", "dest": "api/proxy.js" },
     { "src": "/(.*)", "dest": "public/$1" }
   ]
 }
