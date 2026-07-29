@@ -6,7 +6,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Proxy gambar
+// ========== PROXY GAMBAR ==========
 app.get('/api/proxy', async (req, res) => {
     const { url } = req.query;
     if (!url) return res.status(400).json({ error: 'URL wajib' });
@@ -23,6 +23,42 @@ app.get('/api/proxy', async (req, res) => {
     }
 });
 
+// ========== AI CHAT (GROQ) ==========
+app.post('/api/ai-chat', async (req, res) => {
+    const { message } = req.body;
+    if (!message) return res.json({ success: false, reply: 'Ketik sesuatu dong bro...' });
+
+    try {
+        const resp = await axios.post('https://api.groq.com/openai/v1/chat/completions', {
+            model: 'llama-3.1-8b-instant',
+            messages: [
+                { 
+                    role: 'system', 
+                    content: 'Kamu adalah Zeon AI, asisten virtual yang keren, santai, pakai bahasa Indonesia gaul. Jawab singkat, helpful, dan maksimal 3 kalimat. Jangan pakai bold atau format aneh.' 
+                },
+                { role: 'user', content: message }
+            ],
+            max_tokens: 400,
+            temperature: 0.7
+        }, {
+            headers: {
+                'Authorization': 'Bearer ' + (process.env.GROQ_API_KEY || 'gsk_GANTI_API_KEY_LO'),
+                'Content-Type': 'application/json'
+            },
+            timeout: 20000
+        });
+
+        const reply = resp.data.choices[0].message.content;
+        res.json({ success: true, reply: reply });
+    } catch(e) {
+        console.error('AI Error:', e.message);
+        res.json({ 
+            success: false, 
+            reply: 'AI Zeon lagi capek bro. Coba lagi nanti ya. 🥲' 
+        });
+    }
+});
+
 // ========== HALAMAN ANIME ==========
 app.get('/anime', async (req, res) => {
     try {
@@ -31,14 +67,11 @@ app.get('/anime', async (req, res) => {
             timeout: 15000
         });
         let html = resp.data;
-        // Hapus title
         html = html.replace(/<title>.*?<\/title>/gi, '<title>Nonton Anime — Zeon</title>');
-        // Hapus header/navbar zoronime
         html = html.replace(/<header[^>]*>.*?<\/header>/gis, '');
         html = html.replace(/<nav[^>]*>.*?<\/nav>/gis, '');
         res.send(html);
     } catch(e) {
-        // Fallback: iframe
         res.send(`<!DOCTYPE html>
 <html>
 <head>
