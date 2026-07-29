@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nonton Anime — Zeon</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #000a1a; overflow: hidden; font-family: 'Poppins', sans-serif; }
+        .back-btn {
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            z-index: 9999;
+            background: rgba(0,10,30,0.85);
+            color: #00bfff;
+            border: 1px solid rgba(0,180,255,0.4);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            backdrop-filter: blur(15px);
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+        .back-btn:hover { background: rgba(0,180,255,0.3); color: white; }
+        iframe { width: 100vw; height: 100vh; border: none; }
+    </style>
+</head>
+<body>
+    <a href="/" class="back-btn">⬅ Back to Zeon</a>
+    <iframe src="https://zoronime.live/" 
+            sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-presentation allow-top-navigation"
+            allowfullscreen>
+    </iframe>
+</body>
+  </html>
